@@ -1,121 +1,150 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WEATHER / ONE</title>
-<meta name="description" content="一頁看完今天的天氣：現在幾度、接下來 12 小時、出門該穿什麼。黑白線條設計，沒有廣告、不用註冊。">
+<title>WEATHER / ONE｜出門前看一眼，就知道穿什麼</title>
+<meta name="description" content="現在幾度、等一下會不會下雨、該穿什麼，打開一頁就看完。iPhone 用網頁版，安卓可以下載 App。免費、沒有廣告、不用註冊。">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#F3F0E8">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="WEATHER / ONE">
-<meta property="og:description" content="一頁看完今天的天氣：現在幾度、接下來 12 小時、出門該穿什麼。">
+<meta property="og:site_name" content="WEATHER / ONE">
+<meta property="og:title" content="出門前看一眼，就知道穿什麼｜WEATHER / ONE">
+<meta property="og:description" content="幾度、會不會下雨、該穿什麼，打開一頁就看完。iPhone 和安卓都能用，免費、沒有廣告。">
 <meta property="og:url" content="https://jjptt1980.github.io/weather-one-beta/">
-<meta property="og:image" content="https://jjptt1980.github.io/weather-one-beta/og.png">
+<meta property="og:image" content="https://jjptt1980.github.io/weather-one-beta/og-pwa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
-<style>
-  :root { --fg: #000; --fg2: #5c5c5c; --line: #d9d9d9; --bg: #fff; }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--fg);
-    font-family: "Inter", -apple-system, "Helvetica Neue", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    line-height: 1.6; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-  header { display: flex; align-items: center; gap: 10px; padding: 18px 0; border-bottom: 1px solid var(--fg); }
-  header img { width: 28px; height: 31px; }
-  header b { font-weight: 500; letter-spacing: .16em; font-size: 15px; }
-  header a { margin-left: auto; color: var(--fg); font-size: 14px; text-decoration: none; border: 1px solid var(--fg); padding: 6px 12px; }
-
-  .hero { position: relative; margin: 0 -16px; }
-  .hero img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 88% 50%; }
-  .intro { padding: 8px 16px 32px; }
-  h1 { font-size: clamp(24px, 7vw, 44px); font-weight: 500; letter-spacing: .1em; margin: 0; line-height: 1.15; white-space: nowrap; }
-  .sub { font-size: 11px; letter-spacing: .24em; color: var(--fg2); margin-top: 8px; }
-  .tag { font-size: clamp(20px, 5.4vw, 28px); font-weight: 600; margin: 28px 0 4px; line-height: 1.4; }
-  .tag2 { font-size: 16px; margin: 0; }
-  .cta { display: inline-block; margin-top: 28px; background: var(--fg); color: var(--bg); text-decoration: none;
-    font-size: 17px; letter-spacing: .06em; padding: 16px 28px; }
-  .note { font-size: 13px; color: var(--fg2); margin-top: 12px; }
-
-  section { border-top: 1px solid var(--fg); padding: 28px 0 36px; }
-  h2 { font-size: 13px; letter-spacing: .24em; font-weight: 500; margin: 0 0 20px; }
-  h2 span { color: var(--fg2); margin-right: 10px; }
-  .features { list-style: none; margin: 0; padding: 0; }
-  .features li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .features li:last-child { border-bottom: 0; }
-  .features b { display: block; font-size: 17px; }
-  .features p { margin: 4px 0 0; color: var(--fg2); font-size: 15px; }
-  .shot { display: block; width: min(320px, 80%); margin: 0 auto; border: 1px solid var(--fg); }
-  .steps { margin: 0; padding-left: 20px; }
-  .steps li { margin-bottom: 8px; }
-  .steps a { color: var(--fg); }
-  footer { border-top: 1px solid var(--fg); padding: 24px 0 40px; font-size: 12px; color: var(--fg2); }
-  footer p { margin: 0 0 6px; }
-  footer a { color: var(--fg2); }
-
-  @media (min-width: 900px) {
-    .hero { margin: 0; }
-    .hero img { aspect-ratio: 16 / 9; object-position: 50% 50%; }
-    .intro { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 42%; padding: 0 0 0 40px; }
-    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-  }
-</style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="weather.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img src="logo.svg" alt="">
-    <b>WEATHER / ONE</b>
-    <a href="https://github.com/JJptt1980/weather-one-beta/releases/latest">下載</a>
-  </header>
+<a class="skip" href="#main">跳到主要內容</a>
 
-  <div class="hero">
-    <img src="hero.png" alt="拿著雨傘的人站在手機旁，手機畫面是 WEATHER / ONE 首頁">
-    <div class="intro">
-      <h1>WEATHER / ONE</h1>
-      <div class="sub">MINIMAL WEATHER INTELLIGENCE</div>
-      <p class="tag">一頁看完今天的天氣</p>
-      <p class="tag2">現在幾度、接下來 12 小時、出門該穿什麼。</p>
-      <a class="cta" href="https://github.com/JJptt1980/weather-one-beta/releases/latest">免費下載 Android 版</a>
-      <p class="note">Android 8.0 以上・GitHub 試用版・沒有廣告、不用註冊</p>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#main"><img class="logo" src="logo.svg" alt="">WEATHER / ONE</a>
+    <div class="top-btns"><a class="btn pri" href="#get">開始使用</a></div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div>
+      <h1 id="h-hero">出門前看一眼，<br>就知道穿什麼。</h1>
+      <p class="aux">現在幾度、等一下會不會下雨、該穿幾件，打開一頁就看完。</p>
+      <div class="cta">
+        <a class="btn pri" href="https://jjptt1980.github.io/weather-one-beta/app/">打開網頁版</a>
+        <a class="btn ghost" href="https://github.com/JJptt1980/weather-one-beta/releases/tag/v0.41.1-96">下載安卓版</a>
+      </div>
+      <p class="free">iPhone、安卓都能用，<wbr>免費、沒有廣告。</p>
+    </div>
+    <div class="hero-art">
+      <img class="photo" src="photo-door.jpg" width="1200" height="1200" alt="早上在玄關看手機、伸手拿傘準備出門的人（AI 生成照片）" fetchpriority="high">
     </div>
   </div>
+</section>
 
-  <div class="two">
-    <section>
-      <h2><span>01</span>FEATURES</h2>
-      <ul class="features">
-        <li><b>一頁就夠</b><p>目前天氣、未來 12 小時趨勢、穿衣建議在同一個畫面，不用捲、不用切分頁。</p></li>
-        <li><b>告訴你穿什麼</b><p>依體感溫度、怕冷怕熱、年齡層，用線條人物畫出今天的穿著，附出門、運動、曬衣的最佳時段。</p></li>
-        <li><b>看得到天空</b><p>降雨雷達（台灣附近，氣象署）、雲圖、風場、颱風路徑與地震，平面地圖和地球兩種看法。</p></li>
-        <li><b>乾淨、黑白、不打擾</b><p>黑白線條設計，沒有廣告、不用註冊、不追蹤；字體大小跟著手機系統。</p></li>
-        <li><b>桌面 Widget</b><p>1×1 到 4×4 自動換版面，大尺寸附穿衣人物。</p></li>
-      </ul>
-    </section>
-    <section>
-      <h2><span>02</span>SCREEN</h2>
-      <img class="shot" src="home.png" alt="WEATHER / ONE 首頁截圖：目前天氣、未來 12 小時、穿衣建議" loading="lazy">
-    </section>
+<section class="sec cream" aria-labelledby="h-why">
+  <div class="wrap pair">
+    <div>
+      <span class="eyebrow reveal">為什麼做這個</span>
+      <h2 id="h-why" class="reveal">看到 18 度，<br>還是不知道穿幾件。</h2>
+      <p class="lead reveal d1">一樣是 18 度，有風、下雨，感覺就是不一樣。穿衣服要看的是體感溫度，也就是身體感覺到的冷熱。</p>
+      <p class="lead reveal d1">所以我做了一個天氣 App，把體感溫度直接變成一個穿好衣服的人。他穿什麼，你照著穿就好。</p>
+    </div>
+    <img class="side-photo reveal d2" src="photo-closet.jpg" width="1200" height="1200" loading="lazy" alt="早上家長幫孩子穿上薄外套（AI 生成照片）">
   </div>
+</section>
 
-  <section>
-    <h2><span>03</span>INSTALL</h2>
-    <ol class="steps">
-      <li>到 <a href="https://github.com/JJptt1980/weather-one-beta/releases/latest">GitHub Releases</a> 下載 <code>weather-one.apk</code>。</li>
-      <li>在手機上打開安裝（第一次要允許「安裝未知應用程式」）。</li>
-      <li>允許「大概位置」就會顯示所在地天氣；不給定位也可以搜尋城市。</li>
-    </ol>
-    <a class="cta" href="https://github.com/JJptt1980/weather-one-beta/releases/latest">下載 weather-one.apk</a>
-    <p class="note">GitHub 版免費試用，之後會在 Google Play 上架。</p>
-  </section>
+<section class="sec" aria-labelledby="h-wear">
+  <div class="wrap show">
+    <div class="shot reveal"><img src="shot-outfit-full.jpg" width="780" height="2260" loading="lazy" alt="App 畫面：台北 13 度、毛毛雨，人物穿著厚外套、圍巾和毛帽"></div>
+    <div>
+      <span class="eyebrow reveal">穿什麼</span>
+      <h2 id="h-wear" class="reveal">厚外套、圍巾、毛帽，<br>直接畫給你看。</h2>
+      <p class="lead reveal d1">點一下人物，就會列出早上、中午、晚上各穿什麼，還有要不要多帶圍巾或防風外套。</p>
+      <ul class="ticks reveal d1">
+        <li>在人物上拖一下，就能換成小孩或長輩</li>
+        <li>怕冷、怕熱可以自己調</li>
+        <li>適合外出、運動、曬衣服的時段</li>
+      </ul>
+      <p class="demo-tag reveal d1">台北的真實畫面</p>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <p>天氣資料：<a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>（CC BY 4.0）</p>
-    <p>雷達、颱風：交通部中央氣象署開放資料・地震：USGS</p>
-    <p>不收集個人資料，沒有廣告或追蹤。</p>
-  </footer>
-</div>
+<section class="sec cream" aria-labelledby="h-rain">
+  <div class="wrap show flip">
+    <div class="shot reveal"><img src="shot-radar.jpg" width="780" height="1520" loading="lazy" alt="App 畫面：北台灣的降雨雷達，藍色和綠色是正在下雨的地方"></div>
+    <div>
+      <span class="eyebrow reveal">會不會下雨</span>
+      <h2 id="h-rain" class="reveal">雨往哪裡走，<br>自己看得到。</h2>
+      <p class="lead reveal d1">往左滑就是雷達，會自動播放，看雨從哪裡來、快到你這裡了沒。雲圖和颱風也在同一頁。</p>
+      <img class="side-photo small reveal d2" src="photo-rain.jpg" width="1200" height="1200" loading="lazy" alt="在騎樓下看手機等雨停的人（AI 生成照片）">
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-week">
+  <div class="wrap">
+    <span class="eyebrow reveal">其他畫面</span>
+    <h2 id="h-week" class="reveal">平常一頁就夠，<br>想看更多再點開。</h2>
+    <p class="swipe-tip">左右滑，看其他畫面 →</p>
+    <div class="strip">
+      <figure class="reveal"><img src="shot-home-light.jpg" width="780" height="1520" loading="lazy" alt="首頁：現在天氣、未來 12 小時、穿什麼"><figcaption>首頁</figcaption></figure>
+      <figure class="reveal d1"><img src="shot-week.jpg" width="780" height="1520" loading="lazy" alt="未來 7 天的最高、最低溫和降雨機率"><figcaption>未來 7 天</figcaption></figure>
+      <figure class="reveal d2"><img src="shot-home-dark.jpg" width="780" height="1520" loading="lazy" alt="深色模式的首頁"><figcaption>深色模式</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec cream" id="get" aria-labelledby="h-get">
+  <div class="wrap">
+    <span class="eyebrow reveal">開始使用</span>
+    <h2 id="h-get" class="reveal">選你的手機。</h2>
+    <div class="get">
+      <article class="card reveal">
+        <h3>iPhone</h3>
+        <ol>
+          <li>用 Safari 打開網頁版</li>
+          <li>按「分享」，選「加入主畫面」</li>
+          <li>之後從桌面點圖示就能開，不用去 App Store 下載</li>
+        </ol>
+        <a class="btn pri" href="https://jjptt1980.github.io/weather-one-beta/app/">打開網頁版</a>
+      </article>
+      <article class="card reveal d1">
+        <h3>安卓</h3>
+        <ol>
+          <li>下載安裝檔，點開安裝</li>
+          <li>手機問能不能安裝這個來源，選允許（安裝檔放在我的 GitHub 公開頁面）</li>
+          <li>比網頁版多了桌面小工具，雷達還能縮小成一顆地球</li>
+        </ol>
+        <a class="btn pri" href="https://github.com/JJptt1980/weather-one-beta/releases/tag/v0.41.1-96">下載安卓版</a>
+        <p class="cap">安卓 8.0 以上。不想安裝，也可以直接用網頁版。</p>
+      </article>
+    </div>
+    <p class="lead reveal">還在測試階段。穿太多、穿太少、哪裡怪怪的，<a href="https://www.facebook.com/1466948699840024" target="_blank" rel="noopener">到粉專留言告訴我</a>。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>天氣資料：<a href="https://open-meteo.com/">Open-Meteo</a>（CC BY 4.0）。雷達：交通部中央氣象署、<a href="https://www.rainviewer.com/">RainViewer</a>。颱風：交通部中央氣象署。地震：USGS。雲圖：NASA。地名：BigDataCloud。地圖：OpenFreeMap、© OpenStreetMap 貢獻者。</p>
+    <p>穿衣建議由體感溫度換算，僅供參考。沒有廣告，也沒有追蹤程式；你的位置只用來查當地的天氣和地名。</p>
+    <p>生活照是 AI 生成，App 畫面是真實截圖。</p>
+    <p>© JJptt</p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
 </body>
 </html>

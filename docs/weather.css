@@ -1,0 +1,33 @@
+/* WEATHER / ONE：接在 MetaPulse 的樣式後面，只放這一頁多出來的東西 */
+@font-face{font-family:"JJ Sans";src:url("jj-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JJ Sans";src:url("jj-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+.brand{font-size:16px;letter-spacing:.06em;white-space:nowrap}
+.brand .logo{width:28px;height:31px;border-radius:0}
+#get{scroll-margin-top:60px}
+.hero .free{color:var(--mu);font-size:15px;margin-top:16px}
+.hero-art .photo{object-position:72% center}
+.pair{display:grid;gap:32px;align-items:center}
+.side-photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;box-shadow:var(--shadow);background:var(--ln)}
+.side-photo.small{margin-top:28px;aspect-ratio:4/3;object-position:50% 45%}
+.shot{width:min(300px,78vw);margin:0 auto;border-radius:34px;padding:9px;background:#1b211e;box-shadow:0 24px 50px rgba(0,0,0,.16)}
+.shot img{width:100%;border-radius:26px}
+.show .shot{order:2}
+.ticks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.ticks li{padding-left:30px;position:relative;font-weight:700}
+.ticks li::before{content:"✓";position:absolute;left:2px;color:var(--ac);font-weight:700}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px -20px 0;padding:4px 20px 20px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 68%;max-width:290px;margin:0;scroll-snap-align:center}
+.strip img{width:100%;border-radius:24px;border:1px solid var(--ln);box-shadow:var(--shadow)}
+.strip figcaption{text-align:center;font-weight:700;margin-top:12px;color:var(--mu)}
+.get{display:grid;gap:16px;margin-top:28px}
+.get h3{margin-top:0;font-size:24px}
+.get ol{margin:14px 0 22px;padding-left:22px;display:grid;gap:8px}
+.get .btn{width:100%}
+.get .cap{margin-top:12px}
+footer p+p{margin-top:8px}
+@media (min-width:720px){.get{grid-template-columns:1fr 1fr}.strip{justify-content:center;overflow:visible}.strip figure{flex:0 1 270px}}
+@media (min-width:900px){.pair{grid-template-columns:1.1fr 1fr;gap:56px}.show .shot{order:0}.show.flip .shot{order:2}}
+.swipe-tip{color:var(--mu);font-size:14px;margin-top:14px}
+.swipe-tip+.strip{margin-top:12px}
+@media (min-width:720px){.swipe-tip{display:none}.swipe-tip+.strip{margin-top:32px}}
