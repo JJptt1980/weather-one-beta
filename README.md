@@ -8,7 +8,7 @@
 
 ## 下載
 
-到 [Releases](https://github.com/JJptt1980/weather-one-beta/releases/tag/v0.41.1-96) 下載 `weather-one.apk`，在手機上打開安裝（第一次要允許「安裝未知應用程式」）。
+到 [Releases](https://github.com/JJptt1980/weather-one-beta/releases/tag/v1.0.0-98) 下載 `weather-one.apk`，在手機上打開安裝（第一次要允許「安裝未知應用程式」）。
 
 - 需要 Android 8.0 以上。
 - 這裡的版本**免費**，是試用版。之後會在 Google Play 上架（付費），Play 版會從 1.0.0 開始。
